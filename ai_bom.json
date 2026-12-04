@@ -1,0 +1,28 @@
+{
+  "system_name": "AI Customer Support Assistant",
+  "model_information": {
+    "type": "Large Language Model",
+    "provider": "Unspecified in the audit scenario",
+    "version": "Unspecified in the audit scenario",
+    "purpose": "Answer routine customer support questions using approved information"
+  },
+  "data_sources": [
+    "Company FAQ Database",
+    "Product Catalog",
+    "Customer Questions"
+  ],
+  "security_controls": [
+    "Input Validation",
+    "Output Monitoring",
+    "Access Control",
+    "Audit Logging"
+  ],
+  "security_controls_status": "Proposed",
+  "risk_rating": {
+    "overall": "Moderate",
+    "confidentiality": "Medium",
+    "integrity": "Medium",
+    "availability": "Low",
+    "highest_risk_threat": "Prompt Injection"
+  }
+}
