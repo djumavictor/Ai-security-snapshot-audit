@@ -1,0 +1,39 @@
+name: Validate audit files
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate README and AI bill of materials
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          for section in (
+              "Executive Summary", "System Overview", "Threat Matrix",
+              "Security Controls", "Audit Conclusion", "AI Use Disclosure",
+          ):
+              if f"## {section}" not in readme.splitlines():
+                  raise SystemExit(f"README section missing: {section}")
+
+          bom = json.loads(Path("ai_bom.json").read_text(encoding="utf-8"))
+          for field in (
+              "system_name", "model_information", "data_sources",
+              "security_controls", "risk_rating",
+          ):
+              if not bom.get(field):
+                  raise SystemExit(f"AI-BOM field missing or empty: {field}")
+          print("README and AI-BOM validation passed.")
+          PY
